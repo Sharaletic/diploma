@@ -1,5 +1,5 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:diploma/core/context_extension.dart';
+import 'package:diploma/core/extensions/context_extension.dart';
 import 'package:ui_kit/ui_kit.dart';
 
 import '../authentication.dart';

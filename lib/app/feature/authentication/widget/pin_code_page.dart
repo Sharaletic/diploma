@@ -2,7 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:ui_kit/ui_kit.dart';
 
-import '../../../../core/context_extension.dart';
+import '../../../../core/extensions/context_extension.dart';
 import '../../../../core/utils/error.dart';
 import '../authentication.dart';
 
@@ -37,14 +37,14 @@ class _PinCodePageState extends State<PinCodePage> with _PinCodePageStateMixin {
             case InvalidCode(:final retryAfter) ||
                 RateLimited(:final retryAfter):
               _codeController.clear();
-              context.read<CountdownCubit>().start(retryAfter);
+              _countdownCubit.start(retryAfter);
             case AttemptsExceeded(:final retryAfter):
               _codeController.clear();
               _startAttemptsExceededCountdown(context, retryAfter);
             case Failed(:final error):
               ErrorUtil.displayErrorSnackBar(context, error);
             case ChallengeCreated(:final challenge):
-              context.read<CountdownCubit>().start(challenge.resendAfter);
+              _countdownCubit.start(challenge.resendAfter);
             default:
           }
         },
@@ -149,7 +149,7 @@ class _PinCodePageState extends State<PinCodePage> with _PinCodePageStateMixin {
                             Align(
                               alignment: .center,
                               child: UiButton.text(
-                                onPressed: () => context.router.pop(),
+                                onPressed: context.router.pop,
                                 label: Text(l10n.useAnotherPhoneNumber),
                               ),
                             ),
@@ -171,6 +171,7 @@ class _PinCodePageState extends State<PinCodePage> with _PinCodePageStateMixin {
 mixin _PinCodePageStateMixin on State<PinCodePage> {
   late final TextEditingController _codeController;
   late final ValueNotifier<bool> _isValid;
+  late final CountdownCubit _countdownCubit;
 
   @override
   void initState() {
@@ -178,13 +179,13 @@ mixin _PinCodePageStateMixin on State<PinCodePage> {
     _codeController = TextEditingController();
     _codeController.addListener(_onTextChanged);
     _isValid = ValueNotifier<bool>(false);
+    _countdownCubit = CountdownCubit();
 
-    final cubit = context.read<CountdownCubit>();
-    switch (context.read<AuthSessionBloc>().state) {
+    switch (_countdownCubit.state) {
       case ChallengeCreated(:final challenge):
-        cubit.start(challenge.resendAfter);
+        _countdownCubit.start(challenge.resendAfter);
       case RateLimited(:final retryAfter):
-        cubit.start(retryAfter);
+        _countdownCubit.start(retryAfter);
       case AttemptsExceeded(:final retryAfter):
         _startAttemptsExceededCountdown(context, retryAfter);
       default:
@@ -216,7 +217,7 @@ mixin _PinCodePageStateMixin on State<PinCodePage> {
     Duration retryAfter,
   ) {
     if (retryAfter > .zero) {
-      context.read<CountdownCubit>().start(retryAfter);
+      _countdownCubit.start(retryAfter);
       return;
     }
 

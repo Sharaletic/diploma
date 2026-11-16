@@ -93,5 +93,235 @@
   "start": "Начать",
   "@start": {
     "description": "Надпись на кнопке начала действия"
+  },
+
+  "accountCreatedTitle": "Учетная запись создана",
+  "@accountCreatedTitle": {
+    "description": "Заголовок, отображаемый после создания учетной записи"
+  },
+
+  "accountCreatedDescription": "Остался один шаг – заполнить профиль.\nБез ваших данных выйти на смену нельзя",
+  "@accountCreatedDescription": {
+    "description": "Сообщение о необходимости заполнить профиль перед выходом на смену"
+  },
+
+  "completeProfileButton": "Заполнить профиль",
+  "@completeProfileButton": {
+    "description": "Надпись на кнопке заполнения профиля"
+  },
+
+  "laterButton": "Позже",
+  "@laterButton": {
+    "description": "Надпись на кнопке отложенного заполнения профиля"
+  },
+
+  "fullName": "ФИО",
+  "@fullName": {
+    "description": "Подпись над полем ввода ФИО"
+  },
+
+  "fullNameHint": "Фамилия Имя Отчество",
+  "@fullNameHint": {
+    "description": "Подсказка в поле ввода ФИО"
+  },
+
+  "dateOfBirth": "Дата",
+  "@dateOfBirth": {
+    "description": "Подпись над полем даты"
+  },
+
+  "dateHint": "дд.мм.гггг",
+  "@dateHint": {
+    "description": "Подсказка в поле даты"
+  },
+
+  "residenceRegion": "Регион проживания",
+  "@residenceRegion": {
+    "description": "Подпись над полем региона проживания"
+  },
+
+  "residenceRegionHint": "Регион проживания",
+  "@residenceRegionHint": {
+    "description": "Подсказка в поле региона проживания"
+  },
+
+  "phone": "Телефон",
+  "@phone": {
+    "description": "Подпись над полем ввода номера телефона"
+  },
+
+  "phoneHint": "+7XXXXXXXXXX",
+  "@phoneHint": {
+    "description": "Подсказка для поля ввода номера телефона"
+  },
+
+  "registrationAddressSectionTitle": "Адрес прописки",
+  "@registrationAddressSectionTitle": {
+    "description": "Заголовок секции с адресом регистрации"
+  },
+
+  "registrationRegion": "Регион",
+  "@registrationRegion": {
+    "description": "Подпись поля региона адреса регистрации"
+  },
+
+  "registrationLocality": "Населённый пункт",
+  "@registrationLocality": {
+    "description": "Подпись поля населённого пункта адреса регистрации"
+  },
+
+  "registrationStreet": "Улица",
+  "@registrationStreet": {
+    "description": "Подпись поля улицы адреса регистрации"
+  },
+
+  "registrationHouse": "Дом",
+  "@registrationHouse": {
+    "description": "Подпись поля номера дома адреса регистрации"
+  },
+
+  "registrationApartment": "Квартира",
+  "@registrationApartment": {
+    "description": "Подпись поля квартиры адреса регистрации"
+  },
+
+  "regionInputHint": "Начните вводить регион",
+  "@regionInputHint": {
+    "description": "Подсказка при вводе региона"
+  },
+
+  "registrationLocalityHint": "Город, посёлок, село",
+  "@registrationLocalityHint": {
+    "description": "Пример значения для поля населённого пункта"
+  },
+
+  "registrationStreetHint": "Улица, проспект, переулок",
+  "@registrationStreetHint": {
+    "description": "Пример значения для поля улицы"
+  },
+
+  "registrationApartmentHint": "если есть",
+  "@registrationApartmentHint": {
+    "description": "Подсказка о необязательности номера квартиры"
+  },
+
+  "registrationHouseHint": "12А",
+  "@registrationHouseHint": {
+    "description": "Пример значения для поля номера дома"
+  },
+
+  "registrationApartmentHint": "если есть",
+  "@registrationApartmentHint": {
+    "description": "Подсказка о необязательности номера квартиры"
+  },
+
+  "inn": "ИНН",
+  "@inn": {
+    "description": "Подпись над полем ИНН"
+  },
+  
+  "innHint": "12 цифр",
+  "@innHint": {
+    "description": "Подсказка в поле ИНН"
+  },
+
+  "workerProfile": "Анкета исполнителя",
+  "@workerProfile": {
+    "description": "Заголовок экрана анкеты исполнителя"
+  },
+
+  "workerEditProfile": "Изменение данных",
+  "@workerEditProfile": {
+    "description": "Заголовок экрана изменения данных анкеты"
+  },
+
+  "resubmitForReview": "Отправить на проверку заново",
+  "@resubmitForReview": {
+    "description": "Текст кнопки для повторной отправки изменённой анкеты на проверку"
+  },
+
+  "iAmCommanderEmployee": "Являюсь действующим сотрудником ГК Командор",
+  "@iAmCommanderEmployee": {
+    "description": "Текст чекбокса для подтверждения, что пользователь является сотрудником ГК Командор"
+  },
+  
+  "commanderEmployeeHint": "Отметьте, если вы трудоустроены в ГК «Командор». От этого зависит порядок допуска",
+  "@commanderEmployeeHint": {
+    "description": "Пояснительный текст под чекбоксом о том, что статус сотрудника влияет на порядок допуска"
+  },
+
+  "submitForReview": "Отправить на проверку",
+  "@submitForReview": {
+    "description": "Текст кнопки для отправки анкеты на проверку"
+  },
+
+  "errorFullNameRequired": "Укажите ФИО",
+  "@errorFullNameRequired": {
+    "description": "Ошибка валидации - поле ФИО обязательно для заполнения"
+  },
+
+  "errorDateRequired": "Укажите дату",
+  "@errorDateRequired": {
+    "description": "Ошибка валидации - дата обязательна для заполнения"
+  },
+
+  "errorDateFuture": "Дата не в будущем",
+  "@errorDatFuture": {
+    "description": "Ошибка валидации - дата не может быть в будущем"
+  },
+
+  "errorDatePast": "Дата не может быть в прошлом",
+  "@errorDatePast": {
+    "description": "Ошибка валидации - дата не может быть в прошлом"
+  },
+
+  "errorResidenceRegionRequired": "Укажите регион проживания",
+  "@errorResidenceRegionRequired": {
+    "description": "Ошибка валидации - регион проживания обязателен для заполнения"
+  },
+
+  "errorPhoneRequired": "Укажите номер телефона",
+  "@errorPhoneRequired": {
+    "description": "Ошибка валидации - номер телефона обязателен для заполнения"
+  },
+
+  "errorPhoneFormat": "Формат +7XXXXXXXXXX",
+  "@errorPhoneFormat": {
+    "description": "Ошибка валидации - неверный формат номера телефона, ожидается +7XXXXXXXXXX"
+  },
+
+  "errorInnRequired": "Укажите ИНН",
+  "@errorInnRequired": {
+    "description": "Ошибка валидации - ИНН обязателен для заполнения"
+  },
+  
+  "errorInnFormat": "ИНН — 12 цифр",
+  "@errorInnFormat": {
+    "description": "Ошибка валидации - ИНН должен содержать 12 цифр"
+  },
+
+  "resubmitQuestionnaireTitle": "Отправить анкету на повторную проверку?",
+  "@resubmitQuestionnaireTitle": {
+    "description": "Заголовок диалога с подтверждением повторной отправки анкеты на проверку"
+  },
+
+  "resubmitQuestionnaireWarning": "Пока служба контроля не проверит изменённые данные, вы не сможете брать заявки в работу — раздел доступных смен будет закрыт.",
+  "@resubmitQuestionnaireWarning": {
+    "description": "Предупреждение о недоступности заявок до завершения повторной проверки анкеты"
+  },
+
+  "resubmitQuestionnaireAssignedShifts": "Смены, на которые вы уже назначены, остаются за вами. Срок проверки не регламентирован.",
+  "@resubmitQuestionnaireAssignedShifts": {
+    "description": "Информация о сохранении уже назначенных смен на время повторной проверки"
+  },
+
+  "doNotSubmit": "Не отправлять",
+  "@doNotSubmit": {
+    "description": "Текст кнопки для отмены повторной отправки анкеты"
+  },
+
+  "submit": "Отправить",
+  "@submit": {
+    "description": "Текст кнопки для подтверждения отправки анкеты на повторную проверку"
   }
 }

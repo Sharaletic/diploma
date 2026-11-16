@@ -5,8 +5,9 @@ export 'data/storage/refresh_token_storage.dart';
 export 'data/dto/sms_code_dto.dart';
 export 'data/dto/auth_session_dto.dart';
 
-export 'model/otp_challenge.dart';
-export 'model/authenticated_response.dart';
+export 'domain/models/otp_challenge.dart';
+export 'domain/models/authenticated_response.dart';
+export 'domain/repositories/authentification_repository.dart';
 
 export 'state_management/auth_session/auth_session_bloc.dart';
 export 'state_management/count_down/countdown_cubit.dart';

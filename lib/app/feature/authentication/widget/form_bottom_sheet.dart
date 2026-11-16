@@ -2,7 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:ui_kit/ui_kit.dart';
 
-import '../../../../core/context_extension.dart';
+import '../../../../core/extensions/context_extension.dart';
 import '../../../../core/router/app_router.dart';
 import '../../../../core/utils/error.dart';
 import '../authentication.dart';
@@ -91,7 +91,6 @@ mixin _FormStateMixin on State<FormContent> {
   late final ValueNotifier<bool> _isValid;
   late final ValueNotifier<bool> _isAgree;
   late final Listenable _canSubmitListenable;
-  late final CountdownCubit countdownCubit;
 
   @override
   void initState() {

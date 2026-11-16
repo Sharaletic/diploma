@@ -182,7 +182,7 @@ return resendCode();case _:
 
 class CreateChallenge implements AuthSessionEvent {
   const CreateChallenge({required this.phone, required this.personalDataConsent});
-
+  
 
  final  String phone;
  final  bool personalDataConsent;
@@ -250,7 +250,7 @@ as bool,
 
 class VerifyCode implements AuthSessionEvent {
   const VerifyCode({required this.code});
-
+  
 
  final  String code;
 
@@ -316,7 +316,7 @@ as String,
 
 class ResendCode implements AuthSessionEvent {
   const ResendCode();
-
+  
 
 
 
@@ -544,7 +544,7 @@ return loading();case _:
 
 class Initial implements AuthSessionState {
   const Initial();
-
+  
 
 
 
@@ -576,7 +576,7 @@ String toString() {
 
 class ChallengeCreated implements AuthSessionState {
   const ChallengeCreated({required this.requestId, required this.challenge});
-
+  
 
  final  String requestId;
  final  OtpChallenge challenge;
@@ -641,7 +641,7 @@ as OtpChallenge,
 @override
 @pragma('vm:prefer-inline')
 $OtpChallengeCopyWith<$Res> get challenge {
-
+  
   return $OtpChallengeCopyWith<$Res>(_self.challenge, (value) {
     return _then(_self.copyWith(challenge: value));
   });
@@ -653,7 +653,7 @@ $OtpChallengeCopyWith<$Res> get challenge {
 
 class InvalidCode implements AuthSessionState {
   const InvalidCode({required this.attemptsRemaining, required this.retryAfter});
-
+  
 
  final  int attemptsRemaining;
  final  Duration retryAfter;
@@ -721,7 +721,7 @@ as Duration,
 
 class RateLimited implements AuthSessionState {
   const RateLimited({required this.retryAfter});
-
+  
 
  final  Duration retryAfter;
 
@@ -787,7 +787,7 @@ as Duration,
 
 class AttemptsExceeded implements AuthSessionState {
   const AttemptsExceeded({required this.retryAfter, required this.blockedUntil});
-
+  
 
  final  Duration retryAfter;
  final  DateTime? blockedUntil;
@@ -855,7 +855,7 @@ as DateTime?,
 
 class Authenticated implements AuthSessionState {
   const Authenticated({required this.session});
-
+  
 
  final  AuthenticatedResponse session;
 
@@ -918,7 +918,7 @@ as AuthenticatedResponse,
 @override
 @pragma('vm:prefer-inline')
 $AuthenticatedResponseCopyWith<$Res> get session {
-
+  
   return $AuthenticatedResponseCopyWith<$Res>(_self.session, (value) {
     return _then(_self.copyWith(session: value));
   });
@@ -930,7 +930,7 @@ $AuthenticatedResponseCopyWith<$Res> get session {
 
 class Failed implements AuthSessionState {
   const Failed({required this.error, required this.stackTrace});
-
+  
 
  final  String error;
  final  StackTrace stackTrace;
@@ -998,7 +998,7 @@ as StackTrace,
 
 class Loading implements AuthSessionState {
   const Loading();
-
+  
 
 
 

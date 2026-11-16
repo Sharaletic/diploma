@@ -1,6 +1,9 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:ui_kit/ui_kit.dart';
 
 import '../../app/feature/authentication/authentication.dart';
+import '../../app/feature/worker_profile/widget/account_created_screen.dart';
+import '../../app/feature/worker_profile/worker_profile.dart';
 
 part 'app_router.gr.dart';
 
@@ -13,7 +16,9 @@ class AppRouter extends RootStackRouter {
 
   @override
   List<AutoRoute> get routes => [
-    AutoRoute(page: SignInRoute.page, initial: true),
+    AutoRoute(page: SignInRoute.page),
     AutoRoute(page: PinCodeRoute.page),
+    AutoRoute(page: AccountCreatedRoute.page),
+    AutoRoute(page: WorkerQuestionnaireRoute.page, initial: true),
   ];
 }

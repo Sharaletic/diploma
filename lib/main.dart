@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'package:diploma/l10n/app_localizations.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:ui_kit/ui_kit.dart';
@@ -11,6 +10,7 @@ import 'app/widget/initialization_failed_app.dart';
 import 'app/widget/root_context.dart';
 import 'core/logger/logger.dart';
 import 'core/router/app_router.dart';
+import 'l10n/app_localizations.dart';
 
 void main() async {
   const appConfig = AppConfig();

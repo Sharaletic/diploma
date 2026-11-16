@@ -4,6 +4,7 @@ import '../../core/rest_client/common_rest_client.dart';
 import '../../core/router/app_router.dart';
 import '../../data/data.dart';
 import '../feature/authentication/authentication.dart';
+import '../feature/worker_profile/worker_profile.dart';
 import '../model/app_config.dart';
 
 abstract interface class IAppDependencies {
@@ -14,6 +15,7 @@ abstract interface class IAppDependencies {
   IRefreshTokenStorage get refreshTokenStorage;
   AppDatabase get appDatabase;
   IAuthenticationRepository get authenticationRepository;
+  IWorkerProfileRepository get workerProfileRepository;
   Future<void> dispose();
 }
 
@@ -73,7 +75,10 @@ final class AppDependencies implements IAppDependencies {
   final RestClientBase _restClient;
   final IRefreshTokenStorage _appStorage;
   final AppDatabase _appDatabase;
+
   IAuthenticationRepository? _authenticationRepository;
+  IWorkerProfileRepository? _workerProfileRepository;
+
   Future<String>? _accessTokenLoad;
 
   Future<String> _loadAccessToken() {
@@ -117,6 +122,12 @@ final class AppDependencies implements IAppDependencies {
       _authenticationRepository ??= AuthenticationRepository(
         restClient: _restClient,
         storage: _appStorage,
+      );
+
+  @override
+  IWorkerProfileRepository get workerProfileRepository =>
+      _workerProfileRepository ??= WorkerProfileRepository(
+        restClient: _restClient,
       );
 
   @override

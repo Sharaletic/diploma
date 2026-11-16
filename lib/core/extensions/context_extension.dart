@@ -1,6 +1,6 @@
 import 'package:ui_kit/ui_kit.dart';
 
-import '../../l10n/app_localizations.dart';
+import '../../../l10n/app_localizations.dart';
 
 extension ContextExtension on BuildContext {
   AppLocalizations get localizations => AppLocalizations.of(this)!;

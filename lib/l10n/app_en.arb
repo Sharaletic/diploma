@@ -93,5 +93,230 @@
   "start": "Start",
   "@start": {
     "description": "Button label to start"
+  },
+
+  "accountCreatedTitle": "Account created",
+  "@accountCreatedTitle": {
+    "description": "Title shown after an account is created"
+  },
+
+  "accountCreatedDescription": "One step left — complete your profile.\nYou can't start a shift without your details",
+  "@accountCreatedDescription": {
+    "description": "Message explaining that a profile must be completed before starting a shift"
+  },
+
+  "completeProfileButton": "Complete profile",
+  "@completeProfileButton": {
+    "description": "Button label to complete the profile"
+  },
+
+  "laterButton": "Later",
+  "@laterButton": {
+    "description": "Button label to postpone profile completion"
+  },
+
+    "fullName": "Full name",
+  "@fullName": {
+    "description": "Label above the full name input field"
+  },
+
+  "fullNameHint": "Last name First name Middle name",
+  "@fullNameHint": {
+    "description": "Hint text for the full name input field"
+  },
+
+  "dateOfBirth": "Date",
+  "@dateOfBirth": {
+    "description": "Label above the date input field"
+  },
+
+  "dateHint": "dd.mm.yyyy",
+  "@dateHint": {
+    "description": "Hint text for the date"
+  },
+
+  "residenceRegion": "Region of residence",
+  "@residenceRegion": {
+    "description": "Label above the region of residence input field"
+  },
+
+  "residenceRegionHint": "Region of residence",
+  "@residenceRegionHint": {
+    "description": "Hint text for the region of residence input field"
+  },
+
+  "phone": "Phone",
+  "@phone": {
+    "description": "Label above the phone number input field"
+  },
+
+  "phoneHint": "+7XXXXXXXXXX",
+  "@phoneHint": {
+    "description": "Hint text for the phone number input field"
+  },
+
+  "registrationAddressSectionTitle": "Registration address",
+  "@registrationAddressSectionTitle": {
+    "description": "Section title for the registration address"
+  },
+
+  "registrationRegion": "Region",
+  "@registrationRegion": {
+    "description": "Label for the registration address region field"
+  },
+
+  "registrationLocality": "Locality",
+  "@registrationLocality": {
+    "description": "Label for the registration address locality field"
+  },
+
+  "registrationStreet": "Street",
+  "@registrationStreet": {
+    "description": "Label for the registration address street field"
+  },
+
+  "registrationHouse": "House",
+  "@registrationHouse": {
+    "description": "Label for the registration address house number field"
+  },
+
+  "registrationApartment": "Apartment",
+  "@registrationApartment": {
+    "description": "Label for the registration address apartment field"
+  },
+
+  "regionInputHint": "Start typing the region",
+  "@regionInputHint": {
+    "description": "Hint displayed when entering a region"
+  },
+
+  "registrationLocalityHint": "City, town, village",
+  "@registrationLocalityHint": {
+    "description": "Example value for the registration locality field"
+  },
+
+  "registrationStreetHint": "Street, avenue, lane",
+  "@registrationStreetHint": {
+    "description": "Example value for the registration street field"
+  },
+
+  "registrationApartmentHint": "if applicable",
+  "@registrationApartmentHint": {
+    "description": "Hint indicating that the apartment number is optional"
+  },
+
+  "registrationHouseHint": "12A",
+  "@registrationHouseHint": {
+    "description": "Example value for the house number field"
+  },
+  
+  "inn": "TIN",
+  "@inn": {
+    "description": "Label above the TIN (INN) input field"
+  },
+
+  "innHint": "12 digits",
+  "@innHint": {
+    "description": "Hint text for the TIN input field"
+  },
+
+  "workerProfile": "Worker profile",
+  "@workerProfile": {
+    "description": "Title of the worker profile screen"
+  },
+
+  "workerEditProfile": "Edit details",
+  "@workerEditProfile": {
+    "description": "Title of the screen for editing user details"
+  },
+
+  "resubmitForReview": "Resubmit for review",
+  "@resubmitForReview": {
+    "description": "Button label for resubmitting the updated questionnaire for review"
+  },
+
+  "iAmCommanderEmployee": "I am an employee of Commander Group",
+  "@iAmCommanderEmployee": {
+    "description": "Checkbox text confirming the user is an employee of Commander Group"
+  },
+
+  "commanderEmployeeHint": "Check this if you are employed by Commander Group. This affects the access procedure",
+  "@commanderEmployeeHint": {
+    "description": "Explanatory text below the checkbox about how employee status affects the access procedure"
+  },
+
+  "submitForReview": "Submit for review",
+  "@submitForReview": {
+    "description": "Button text for submitting the form for review"
+  },
+
+  "errorFullNameRequired": "Please enter your full name",
+  "@errorFullNameRequired": {
+    "description": "Validation error - full name field is required"
+  },
+
+  "errorDateRequired": "Please enter date",
+  "@errorDateRequired": {
+    "description": "Validation error - date is required"
+  },
+
+  "errorDateFuture": "Date cannot be in the future",
+  "@errorDateFuture": {
+    "description": "Validation error - date cannot be in the future"
+  },
+
+  "errorDatePast": "Date cannot be in the past",
+  "@errorDatePast": {
+    "description": "Validation error - date cannot be in the past"
+  },
+
+  "errorResidenceRegionRequired": "Please enter your region of residence",
+  "@errorResidenceRegionRequired": {
+    "description": "Validation error - region of residence is required"
+  },
+
+  "errorPhoneRequired": "Please enter your phone number",
+  "@errorPhoneRequired": {
+    "description": "Validation error - phone number is required"
+  },
+
+  "errorPhoneFormat": "Format +7XXXXXXXXXX",
+  "@errorPhoneFormat": {
+    "description": "Validation error - invalid phone number format, expected +7XXXXXXXXXX"
+  },
+
+  "errorInnRequired": "Please enter your TIN",
+  "@errorInnRequired": {
+    "description": "Validation error - TIN is required"
+  },
+
+  "errorInnFormat": "TIN — 12 digits",
+  "@errorInnFormat": {
+    "description": "Validation error - TIN must contain 12 digits"
+  },
+
+  "resubmitQuestionnaireTitle": "Resubmit the questionnaire for review?",
+  "@resubmitQuestionnaireTitle": {
+    "description": "Dialog title asking for confirmation to resubmit the questionnaire for review"
+  },
+
+  "resubmitQuestionnaireWarning": "You will not be able to take jobs until the control service reviews the updated data — the available shifts section will be unavailable.",
+  "@resubmitQuestionnaireWarning": {
+    "description": "Warning that jobs will be unavailable until the updated questionnaire has been reviewed"
+  },
+
+  "resubmitQuestionnaireAssignedShifts": "Shifts you have already been assigned to remain yours. The review period is not regulated.",
+  "@resubmitQuestionnaireAssignedShifts": {
+    "description": "Information that already assigned shifts remain available during the review"
+  },
+
+  "doNotSubmit": "Don't submit",
+  "@doNotSubmit": {
+    "description": "Button label for cancelling questionnaire resubmission"
+  },
+
+  "submit": "Submit",
+  "@submit": {
+    "description": "Button label for confirming questionnaire submission for review"
   }
 }

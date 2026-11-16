@@ -127,6 +127,7 @@ class AppTypography extends ThemeExtension<AppTypography> {
     required this.h1,
     required this.h2,
     required this.h3,
+    required this.h4,
     required this.subtitle,
     required this.primaryButtonTitle,
     required this.secondaryButtonTitle,
@@ -143,6 +144,7 @@ class AppTypography extends ThemeExtension<AppTypography> {
   final TextStyle h1;
   final TextStyle h2;
   final TextStyle h3;
+  final TextStyle h4;
   final TextStyle subtitle;
   final TextStyle primaryButtonTitle;
   final TextStyle secondaryButtonTitle;
@@ -162,6 +164,7 @@ class AppTypography extends ThemeExtension<AppTypography> {
     TextStyle? h1,
     TextStyle? h2,
     TextStyle? h3,
+    TextStyle? h4,
     TextStyle? subtitle,
     TextStyle? primaryButtonTitle,
     TextStyle? secondaryButtonTitle,
@@ -178,6 +181,7 @@ class AppTypography extends ThemeExtension<AppTypography> {
     h1: h1 ?? this.h1,
     h2: h2 ?? this.h2,
     h3: h3 ?? this.h3,
+    h4: h4 ?? this.h4,
     subtitle: subtitle ?? this.subtitle,
     primaryButtonTitle: primaryButtonTitle ?? this.primaryButtonTitle,
     secondaryButtonTitle: secondaryButtonTitle ?? this.secondaryButtonTitle,
@@ -207,6 +211,7 @@ class AppTypography extends ThemeExtension<AppTypography> {
       h1: TextStyle.lerp(h1, other.h1, t)!,
       h2: TextStyle.lerp(h2, other.h2, t)!,
       h3: TextStyle.lerp(h3, other.h3, t)!,
+      h4: TextStyle.lerp(h4, other.h4, t)!,
       subtitle: TextStyle.lerp(subtitle, other.subtitle, t)!,
       primaryButtonTitle: TextStyle.lerp(
         primaryButtonTitle,
