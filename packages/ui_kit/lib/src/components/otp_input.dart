@@ -130,7 +130,7 @@ class InputItem extends StatelessWidget {
     final typography = theme.appTypography;
 
     return AnimatedContainer(
-      padding: .symmetric(vertical: 18),
+      padding: .symmetric(vertical: 13),
       decoration: BoxDecoration(
         border: .all(
           width: 1.7,
@@ -144,7 +144,18 @@ class InputItem extends StatelessWidget {
         borderRadius: UiBorderRadius.baseBorderRadius,
       ),
       duration: const Duration(milliseconds: 100),
-      child: Center(child: UiText(value, typography.h2, color: palette.ink)),
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          Center(child: UiText(value, typography.h2, color: palette.ink)),
+          if (isCurrent)
+            SizedBox(
+              width: 2,
+              height: typography.h2.fontSize,
+              child: ColoredBox(color: palette.accent),
+            ),
+        ],
+      ),
     );
   }
 }

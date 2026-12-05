@@ -140,6 +140,7 @@ class AuthSessionBloc extends Bloc<AuthSessionEvent, AuthSessionState> {
       return;
     }
 
+    emit(const AuthSessionState.loading());
     try {
       final newChallenge = await _repository.resendCode(
         challengeId: challenge.challengeId,

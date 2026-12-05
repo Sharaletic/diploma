@@ -30,7 +30,7 @@ Future<IAppDependencies> init({
   late final AppDependencies dependencies;
 
   final restClient = RestClientHTTP(
-    baseUrl: "http://localhost:${appConfig.port}",
+    baseUrl: "http://192.168.0.103:${appConfig.port}",
     client: createDefaultHttpClient(),
     interceptors: [
       AuthInterceptor(

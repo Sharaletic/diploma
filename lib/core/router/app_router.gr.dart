@@ -43,6 +43,22 @@ class PinCodeRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [QrCodePage]
+class QrCodeRoute extends PageRouteInfo<void> {
+  const QrCodeRoute({List<PageRouteInfo>? children})
+    : super(QrCodeRoute.name, initialChildren: children);
+
+  static const String name = 'QrCodeRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const QrCodePage();
+    },
+  );
+}
+
+/// generated route for
 /// [SignInPage]
 class SignInRoute extends PageRouteInfo<void> {
   const SignInRoute({List<PageRouteInfo>? children})

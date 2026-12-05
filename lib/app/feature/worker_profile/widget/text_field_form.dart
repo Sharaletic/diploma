@@ -10,16 +10,18 @@ class TextFieldForm extends StatefulWidget {
     required this.hintText,
     required this.controller,
     required this.focusNode,
+    required this.textInputAction,
     required this.validator,
     required this.onErrorTextChanged,
+    required this.errorText,
     this.onEditingComplete,
-    this.errorText,
   });
   final String labelTextField;
   final String hintText;
   final String? errorText;
   final TextEditingController controller;
   final FocusNode focusNode;
+  final TextInputAction? textInputAction;
   final String? Function(String textField, AppLocalizations l10n) validator;
   final void Function(String?) onErrorTextChanged;
   final Function()? onEditingComplete;
@@ -48,7 +50,7 @@ class _TextFieldFormState extends State<TextFieldForm> {
           key: const Key('worker_full_name'),
           controller: widget.controller,
           focusNode: widget.focusNode,
-          textInputAction: .next,
+          textInputAction: widget.textInputAction,
           onEditingComplete: widget.onEditingComplete,
           onChanged: (value) {
             if (widget.errorText == null) return;

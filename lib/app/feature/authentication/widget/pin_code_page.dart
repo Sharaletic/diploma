@@ -74,7 +74,7 @@ class _PinCodePageState extends State<PinCodePage> with _PinCodePageStateMixin {
                   };
 
                   final hasError = isBlocked || showInvalid;
-                  final enabled = !isBlocked;
+                  final enabled = !isBlocked && state is! Loading;
 
                   return Scaffold(
                     resizeToAvoidBottomInset: false,

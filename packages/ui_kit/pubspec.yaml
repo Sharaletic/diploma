@@ -25,6 +25,10 @@ flutter:
       fonts:
         - asset: fonts/HONORSansVFCondensed.ttf
 
+    - family: Sans
+      fonts:
+        - asset: fonts/NunitoSans-VariableFont_YTLC,opsz,wdth,wght copy.ttf
+
     - family: HonorNormal
       fonts:
         - asset: fonts/HONORSansVFNormal.ttf

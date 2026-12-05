@@ -2,9 +2,9 @@ import '../../ui_kit.dart';
 
 enum _Month { previous, current, next }
 
-const _calendarWidth = 280.0;
+const _calendarWidth = 300.0;
 const _dayHeight = 32.0;
-const _rowSpacing = 10.0;
+const _rowSpacing = 14.0;
 const _edgePadding = 8.0;
 
 class _CalendarDay {
@@ -271,6 +271,8 @@ class _CalendarState extends State<_Calendar> {
   final _today = DateTime.now();
   DateTime? _selectedDay;
   late int _currentPage;
+  bool _choosingYear = false;
+  bool _choosingMonth = false;
 
   int _monthsBetweenDates(DateTime start, DateTime end) =>
       (end.year - start.year) * 12 + (end.month - start.month);
@@ -279,19 +281,17 @@ class _CalendarState extends State<_Calendar> {
   void initState() {
     super.initState();
     _selectedDay = widget.initialDate;
-    _baseMonth = widget.initialDate != null
-        ? DateTime(widget.initialDate!.year, widget.initialDate!.month, 1)
-        : DateTime(DateTime.now().year, DateTime.now().month, 1);
-    _displayedMonth = _baseMonth;
-
-    final first = widget.startDay ?? DateTime(1900);
-    final end = widget.endDay ?? DateTime(2100);
+    final first = widget.startDay ?? DateTime(1950);
+    final end = widget.endDay ?? DateTime(2050);
+    _baseMonth = DateTime(first.year, first.month);
+    final initialDate = widget.initialDate ?? _today;
 
     _itemCount = _monthsBetweenDates(first, end) + 1;
     _initialPage = _monthsBetweenDates(
-      first,
       _baseMonth,
+      initialDate,
     ).clamp(0, _itemCount - 1);
+    _displayedMonth = _monthForPage(_initialPage);
     _currentPage = _initialPage;
     _pageController = PageController(initialPage: _initialPage);
   }
@@ -302,13 +302,24 @@ class _CalendarState extends State<_Calendar> {
     super.dispose();
   }
 
-  int _weeksCountForPage(int page) {
-    final month = DateTime(
-      _baseMonth.year,
-      _baseMonth.month + (page - _initialPage),
-    );
-    return CalendarUtils.weeksCountForMonth(month);
+  DateTime _monthForPage(int page) =>
+      DateTime(_baseMonth.year, _baseMonth.month + page);
+
+  bool _isAvailableMonth(int year, int month) {
+    final page = _monthsBetweenDates(_baseMonth, DateTime(year, month));
+    return page >= 0 && page < _itemCount;
   }
+
+  void _showMonth(int year, int month) {
+    final page = _monthsBetweenDates(
+      _baseMonth,
+      DateTime(year, month),
+    ).clamp(0, _itemCount - 1);
+    _pageController.jumpToPage(page);
+  }
+
+  int _weeksCountForPage(int page) =>
+      CalendarUtils.weeksCountForMonth(_monthForPage(page));
 
   @override
   Widget build(BuildContext context) {
@@ -351,7 +362,7 @@ class _CalendarState extends State<_Calendar> {
                 children: [
                   InkWell(
                     overlayColor: .all(Colors.transparent),
-                    onTap: _currentPage == 0
+                    onTap: _currentPage == 0 || _choosingYear || _choosingMonth
                         ? null
                         : () => _pageController.previousPage(
                             duration: const Duration(milliseconds: 200),
@@ -362,13 +373,52 @@ class _CalendarState extends State<_Calendar> {
                       color: _currentPage == 0 ? palette.ink1 : palette.ink,
                     ),
                   ),
-                  UiText(
-                    '${months[_displayedMonth.month - 1]} ${_displayedMonth.year}',
-                    typography.body1,
+                  Expanded(
+                    flex: 3,
+                    child: InkWell(
+                      key: const Key('ui_date_picker_month'),
+                      onTap: () => setState(() {
+                        _choosingMonth = !_choosingMonth;
+                        _choosingYear = false;
+                      }),
+                      child: Row(
+                        spacing: 6,
+                        mainAxisAlignment: .center,
+                        children: [
+                          UiText(
+                            months[_displayedMonth.month - 1],
+                            typography.body1,
+                          ),
+                          const Icon(Icons.arrow_drop_down, size: 18),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 4),
+                  Expanded(
+                    flex: 2,
+                    child: InkWell(
+                      key: const Key('ui_date_picker_year'),
+                      onTap: () => setState(() {
+                        _choosingYear = !_choosingYear;
+                        _choosingMonth = false;
+                      }),
+                      child: Row(
+                        spacing: 6,
+                        mainAxisAlignment: .center,
+                        children: [
+                          UiText('${_displayedMonth.year}', typography.body1),
+                          const Icon(Icons.arrow_drop_down, size: 18),
+                        ],
+                      ),
+                    ),
                   ),
                   InkWell(
                     overlayColor: .all(Colors.transparent),
-                    onTap: _currentPage == _itemCount - 1
+                    onTap:
+                        _currentPage == _itemCount - 1 ||
+                            _choosingYear ||
+                            _choosingMonth
                         ? null
                         : () => _pageController.nextPage(
                             duration: const Duration(milliseconds: 200),
@@ -384,118 +434,177 @@ class _CalendarState extends State<_Calendar> {
                 ],
               ),
               const SizedBox(height: 10),
-              Row(
-                children: .generate(
-                  daysOfWeek.length,
-                  (index) => Expanded(
-                    child: Padding(
-                      padding: const .symmetric(horizontal: 11, vertical: 1.5),
-                      child: Center(
-                        child: UiText(daysOfWeek[index], typography.body1),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 10),
-              AnimatedBuilder(
-                animation: _pageController,
-                builder: (context, child) {
-                  final page =
-                      _pageController.hasClients && _pageController.page != null
-                      ? _pageController.page!
-                      : _initialPage.toDouble();
-                  final currentPage = page.floor();
-                  final fraction = page - currentPage;
 
-                  final weeksCurrent = _weeksCountForPage(currentPage);
-                  final weeksNext = _weeksCountForPage(currentPage + 1);
-                  final weeks =
-                      weeksCurrent + (weeksNext - weeksCurrent) * fraction;
-
-                  final height = weeks * _dayHeight + (weeks - 1) * _rowSpacing;
-
-                  return SizedBox(height: height, child: child);
-                },
-                child: PageView.builder(
-                  itemCount: _itemCount,
-                  controller: _pageController,
-                  onPageChanged: (page) {
-                    setState(() {
-                      _currentPage = page;
-                      _displayedMonth = DateTime(
-                        _baseMonth.year,
-                        _baseMonth.month + (page - _initialPage),
-                        1,
-                      );
-                    });
-                  },
-                  itemBuilder: (context, page) {
-                    final displayedMonth = DateTime(
-                      _baseMonth.year,
-                      _baseMonth.month + (page - _initialPage),
-                    );
-                    final calendarDays = _getCalendarDays(displayedMonth);
-
-                    return GridView.builder(
-                      primary: false,
-                      physics: const NeverScrollableScrollPhysics(),
-                      padding: .zero,
-                      itemCount: calendarDays.length,
-                      gridDelegate:
-                          const SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: 7,
-                            mainAxisExtent: _dayHeight,
-                            mainAxisSpacing: _rowSpacing,
-                          ),
-                      itemBuilder: (context, index) {
-                        final date = calendarDays[index];
-                        final isSelected =
-                            _selectedDay != null &&
-                            _isSameDay(date.date, _selectedDay!);
-                        final isToday = _isSameDay(date.date, _today);
-                        return InkWell(
-                          focusColor: palette.accent,
-                          onTap: () {
-                            setState(() {
-                              _selectedDay = date.date;
-                              widget.onDateSelected(_selectedDay!);
-                            });
-                          },
-                          child: DecoratedBox(
-                            decoration: BoxDecoration(
-                              borderRadius: isToday || isSelected
-                                  ? UiBorderRadius.baseBorderRadius
-                                  : null,
-                              border: isToday || isSelected
-                                  ? .all(color: palette.accent, width: 1.5)
-                                  : null,
-                              color: isSelected ? palette.accent : null,
-                            ),
-                            child: Center(
-                              child: UiText(
-                                date.date.day.toString(),
-                                TextStyle(
-                                  fontSize: 12,
-                                  color: date.month == .current
-                                      ? (isSelected
-                                            ? palette.accent
-                                            : palette.ink)
-                                      : (isSelected
-                                            ? palette.accent
-                                            : palette.ink2),
-                                  fontWeight: isSelected || isToday
-                                      ? .w600
-                                      : .w500,
+              Stack(
+                children: [
+                  Column(
+                    children: [
+                      Row(
+                        children: .generate(
+                          daysOfWeek.length,
+                          (index) => Expanded(
+                            child: Padding(
+                              padding: const .symmetric(vertical: 1.5),
+                              child: Center(
+                                child: UiText(
+                                  daysOfWeek[index],
+                                  typography.body1,
                                 ),
                               ),
                             ),
                           ),
-                        );
-                      },
-                    );
-                  },
-                ),
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      AnimatedBuilder(
+                        animation: _pageController,
+                        builder: (context, child) {
+                          final page =
+                              _pageController.hasClients &&
+                                  _pageController.page != null
+                              ? _pageController.page!
+                              : _initialPage.toDouble();
+                          final currentPage = page.floor();
+                          final fraction = page - currentPage;
+
+                          final weeksCurrent = _weeksCountForPage(currentPage);
+                          final weeksNext = _weeksCountForPage(currentPage + 1);
+                          final weeks =
+                              weeksCurrent +
+                              (weeksNext - weeksCurrent) * fraction;
+
+                          final height =
+                              weeks * _dayHeight + (weeks - 1) * _rowSpacing;
+
+                          return SizedBox(height: height, child: child);
+                        },
+                        child: PageView.builder(
+                          itemCount: _itemCount,
+                          controller: _pageController,
+                          onPageChanged: (page) {
+                            setState(() {
+                              _currentPage = page;
+                              _displayedMonth = _monthForPage(page);
+                            });
+                          },
+                          itemBuilder: (context, page) {
+                            final displayedMonth = _monthForPage(page);
+                            final calendarDays = _getCalendarDays(
+                              displayedMonth,
+                            );
+
+                            return GridView.builder(
+                              primary: false,
+                              physics: const NeverScrollableScrollPhysics(),
+                              padding: .zero,
+                              itemCount: calendarDays.length,
+                              gridDelegate:
+                                  const SliverGridDelegateWithFixedCrossAxisCount(
+                                    crossAxisCount: 7,
+                                    mainAxisExtent: _dayHeight,
+                                    mainAxisSpacing: _rowSpacing,
+                                  ),
+                              itemBuilder: (context, index) {
+                                final date = calendarDays[index];
+                                final isSelected =
+                                    _selectedDay != null &&
+                                    _isSameDay(date.date, _selectedDay!);
+                                final isToday = _isSameDay(date.date, _today);
+                                return InkWell(
+                                  focusColor: palette.accent,
+                                  onTap: () {
+                                    setState(() {
+                                      _selectedDay = date.date;
+                                      widget.onDateSelected(_selectedDay!);
+                                    });
+                                  },
+                                  child: DecoratedBox(
+                                    decoration: BoxDecoration(
+                                      borderRadius: isToday || isSelected
+                                          ? UiBorderRadius.baseBorderRadius
+                                          : null,
+                                      border: isToday || isSelected
+                                          ? .all(
+                                              color: palette.accent,
+                                              width: 1.5,
+                                            )
+                                          : null,
+                                      color: isSelected ? palette.accent : null,
+                                    ),
+                                    child: Center(
+                                      child: UiText(
+                                        date.date.day.toString(),
+                                        typography.body1.copyWith(
+                                          color: date.month == .current
+                                              ? (isSelected
+                                                    ? palette.ink3
+                                                    : palette.ink)
+                                              : (isSelected
+                                                    ? palette.accent
+                                                    : palette.ink2),
+                                          fontWeight: isSelected || isToday
+                                              ? .w600
+                                              : .w500,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                );
+                              },
+                            );
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
+                  if (_choosingYear || _choosingMonth)
+                    Positioned.fill(
+                      child: ColoredBox(
+                        color: palette.backgroundBottomSheet,
+                        child: GridView.count(
+                          key: ValueKey(_choosingYear),
+                          padding: EdgeInsets.zero,
+                          crossAxisCount: _choosingYear ? 4 : 2,
+                          childAspectRatio: _choosingYear ? 1.5 : 2,
+                          children: [
+                            if (_choosingYear)
+                              for (
+                                var year = _monthForPage(_itemCount - 1).year;
+                                year >= _baseMonth.year;
+                                year--
+                              )
+                                UiButton.text(
+                                  onPressed: () {
+                                    _showMonth(year, _displayedMonth.month);
+                                    setState(() => _choosingYear = false);
+                                  },
+                                  label: Text('$year'),
+                                ),
+                            if (_choosingMonth)
+                              for (var month = 1; month <= 12; month++)
+                                UiButton.text(
+                                  onPressed:
+                                      _isAvailableMonth(
+                                        _displayedMonth.year,
+                                        month,
+                                      )
+                                      ? () {
+                                          _showMonth(
+                                            _displayedMonth.year,
+                                            month,
+                                          );
+                                          setState(
+                                            () => _choosingMonth = false,
+                                          );
+                                        }
+                                      : null,
+                                  label: Text(months[month - 1]),
+                                ),
+                          ],
+                        ),
+                      ),
+                    ),
+                ],
               ),
             ],
           ),

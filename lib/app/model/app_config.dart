@@ -1,7 +1,7 @@
 class AppConfig {
   const AppConfig();
 
-  String get port => const String.fromEnvironment('PORT', defaultValue: '5050');
+  String get port => const String.fromEnvironment('PORT', defaultValue: '8081');
 
   static const int passwordMinLength = int.fromEnvironment(
     'PASSWORD_MIN_LENGTH',

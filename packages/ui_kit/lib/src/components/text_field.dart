@@ -232,29 +232,24 @@ class _UnderlinedUiTextFieldStyle extends UiTextFieldStyle {
   TextStyle? get hintStyle => typography.hintField;
 
   @override
-  InputBorder? get focusedBorder => UnderlineInputBorder(
-    borderSide: BorderSide(color: palette.accent, width: 1.7),
-  );
+  InputBorder? get focusedBorder =>
+      UnderlineInputBorder(borderSide: BorderSide(color: palette.accent));
 
   @override
-  InputBorder? get focusedErrorBorder => UnderlineInputBorder(
-    borderSide: BorderSide(color: palette.danger, width: 1.7),
-  );
+  InputBorder? get focusedErrorBorder =>
+      UnderlineInputBorder(borderSide: BorderSide(color: palette.danger));
 
   @override
-  InputBorder? get errorBorder => UnderlineInputBorder(
-    borderSide: BorderSide(color: palette.danger, width: 1.7),
-  );
+  InputBorder? get errorBorder =>
+      UnderlineInputBorder(borderSide: BorderSide(color: palette.danger));
 
   @override
-  InputBorder? get enabledBorder => UnderlineInputBorder(
-    borderSide: BorderSide(color: palette.border, width: 1.7),
-  );
+  InputBorder? get enabledBorder =>
+      UnderlineInputBorder(borderSide: BorderSide(color: palette.border));
 
   @override
-  InputBorder? get disabledBorder => UnderlineInputBorder(
-    borderSide: BorderSide(color: palette.border, width: 1.7),
-  );
+  InputBorder? get disabledBorder =>
+      UnderlineInputBorder(borderSide: BorderSide(color: palette.border));
 
   @override
   EdgeInsetsGeometry? get contentPadding =>

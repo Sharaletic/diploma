@@ -85,10 +85,17 @@ class AuthenticationRepository implements IAuthenticationRepository {
     final refreshToken = await _storage.read();
     if (refreshToken == null || refreshToken.isEmpty) return null;
 
-    final response = await _restClient.post(
-      '/auth/mobile/refresh',
-      body: {'refresh_token': refreshToken},
-    );
+    final Map<String, Object?> response;
+    try {
+      response = await _restClient.post(
+        '/auth/mobile/refresh',
+        body: {'refresh_token': refreshToken},
+      );
+    } on ApiException catch (error) {
+      if (error.statusCode != 401) rethrow;
+      await _storage.clear();
+      return null;
+    }
 
     final session = AuthenticatedResponseDto.fromJson(response).toDomain();
     await _storage.save(
@@ -101,7 +108,10 @@ class AuthenticationRepository implements IAuthenticationRepository {
 
   @override
   Future<void> logout({required String accessToken}) async {
-    await _restClient.post('/auth/mobile/logout');
-    await _storage.clear();
+    try {
+      await _restClient.post('/auth/mobile/logout');
+    } finally {
+      await _storage.clear();
+    }
   }
 }

@@ -1,7 +1,10 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:flutter/foundation.dart' show Key;
+
 import 'package:ui_kit/ui_kit.dart';
 
 import '../../app/feature/authentication/authentication.dart';
+import '../../app/feature/qr_code/widget/qr_code_page.dart';
 import '../../app/feature/worker_profile/widget/account_created_screen.dart';
 import '../../app/feature/worker_profile/worker_profile.dart';
 
@@ -20,5 +23,6 @@ class AppRouter extends RootStackRouter {
     AutoRoute(page: PinCodeRoute.page),
     AutoRoute(page: AccountCreatedRoute.page),
     AutoRoute(page: WorkerQuestionnaireRoute.page, initial: true),
+    AutoRoute(page: QrCodeRoute.page),
   ];
 }

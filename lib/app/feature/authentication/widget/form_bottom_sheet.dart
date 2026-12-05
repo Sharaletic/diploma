@@ -8,7 +8,14 @@ import '../../../../core/utils/error.dart';
 import '../authentication.dart';
 
 class FormContent extends StatefulWidget {
-  const FormContent({super.key});
+  const FormContent({
+    required this.phoneController,
+    required this.isAgree,
+    super.key,
+  });
+
+  final TextEditingController phoneController;
+  final ValueNotifier<bool> isAgree;
 
   @override
   State<FormContent> createState() => _FormContentState();
@@ -41,7 +48,6 @@ class _FormContentState extends State<FormContent> with _FormStateMixin {
         behavior: .opaque,
         onTap: () => _focusNode.unfocus(),
         child: Column(
-          mainAxisSize: .min,
           crossAxisAlignment: .stretch,
           children: [
             PhoneInput(controller: _phoneController, focusNode: _focusNode),
@@ -56,7 +62,7 @@ class _FormContentState extends State<FormContent> with _FormStateMixin {
                 onChange: (value) => _isAgree.value = value,
               ),
             ),
-            const SizedBox(height: 180),
+            const Spacer(),
             BlocBuilder<AuthSessionBloc, AuthSessionState>(
               buildWhen: (prev, curr) => prev is Loading || curr is Loading,
               builder: (context, state) {
@@ -86,19 +92,19 @@ class _FormContentState extends State<FormContent> with _FormStateMixin {
 }
 
 mixin _FormStateMixin on State<FormContent> {
-  late final TextEditingController _phoneController;
+  TextEditingController get _phoneController => widget.phoneController;
   late final FocusNode _focusNode;
   late final ValueNotifier<bool> _isValid;
-  late final ValueNotifier<bool> _isAgree;
+  ValueNotifier<bool> get _isAgree => widget.isAgree;
   late final Listenable _canSubmitListenable;
 
   @override
   void initState() {
     super.initState();
-    _phoneController = TextEditingController();
     _focusNode = FocusNode();
-    _isAgree = ValueNotifier<bool>(false);
-    _isValid = ValueNotifier<bool>(false);
+    _isValid = ValueNotifier<bool>(
+      PhoneInputValidator.validate(_phoneController.text),
+    );
     _phoneController.addListener(_onTextChanged);
     _canSubmitListenable = .merge([_isValid, _isAgree]);
   }
@@ -106,10 +112,8 @@ mixin _FormStateMixin on State<FormContent> {
   @override
   void dispose() {
     _phoneController.removeListener(_onTextChanged);
-    _phoneController.dispose();
     _focusNode.dispose();
     _isValid.dispose();
-    _isAgree.dispose();
     super.dispose();
   }
 

@@ -17,16 +17,14 @@ class AppBlocObserver extends BlocObserver {
   void onEvent(Bloc bloc, Object? event) {
     super.onEvent(bloc, event);
     if (event == null) return;
-    logger.info('Event $event in ${bloc.runtimeType}');
-    final Object? state = bloc.state;
-    if (state == null) return;
+    logger.info('Event ${event.runtimeType} in ${bloc.runtimeType}');
   }
 
   @override
   void onChange(BlocBase<Object?> bloc, Change<Object?> change) {
     super.onChange(bloc, change);
     logger.info(
-      'Changing the state ${bloc.runtimeType}: ${change.currentState} → ${change.nextState}',
+      'Changing the state ${bloc.runtimeType}: ${change.currentState.runtimeType} → ${change.nextState.runtimeType}',
     );
   }
 
@@ -38,14 +36,18 @@ class AppBlocObserver extends BlocObserver {
     final Object? nextState = transition.nextState;
     if (event == null || currentState == null || nextState == null) return;
     logger.info(
-      'Transition ${bloc.runtimeType}: $event from $currentState to $nextState',
+      'Transition ${bloc.runtimeType}: ${event.runtimeType} from ${currentState.runtimeType} to ${nextState.runtimeType}',
     );
   }
 
   @override
   void onError(BlocBase bloc, Object error, StackTrace stackTrace) {
     super.onError(bloc, error, stackTrace);
-    logger.error('Error in ${bloc.runtimeType}', error, stackTrace);
+    logger.error(
+      'Error in ${bloc.runtimeType}: ${error.runtimeType}',
+      null,
+      stackTrace,
+    );
   }
 
   @override

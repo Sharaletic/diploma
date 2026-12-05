@@ -92,31 +92,33 @@ class UiModalBottomSheet extends StatelessWidget {
     super.key,
     required this.title,
     required this.content,
+    this.scrollable = true,
     this.padding = const .only(top: 12, left: 24, right: 24, bottom: 34),
   });
   final String title;
   final Widget content;
+  final bool scrollable;
   final EdgeInsetsGeometry padding;
 
   @override
   Widget build(BuildContext context) {
     final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
 
-    return SafeArea(
-      child: SingleChildScrollView(
-        child: Padding(
-          padding: padding.add(.only(bottom: bottomInset)),
-          child: Column(
-            mainAxisSize: .min,
-            crossAxisAlignment: .stretch,
-            children: [
-              UiModalBottomSheetHeader(title: title),
-              const SizedBox(height: 16),
-              content,
-            ],
-          ),
-        ),
+    final body = Padding(
+      padding: padding.add(.only(bottom: bottomInset)),
+      child: Column(
+        mainAxisSize: .min,
+        crossAxisAlignment: .stretch,
+        children: [
+          UiModalBottomSheetHeader(title: title),
+          const SizedBox(height: 16),
+          if (scrollable) content else Expanded(child: content),
+        ],
       ),
+    );
+
+    return SafeArea(
+      child: scrollable ? SingleChildScrollView(child: body) : body,
     );
   }
 }

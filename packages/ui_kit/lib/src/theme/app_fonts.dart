@@ -4,7 +4,7 @@ abstract final class AppFonts {
   static const honor = 'Honor';
   static const factCompressedBold = 'Fact-CompressedBold';
   static const fact = 'Fact';
-  static const honorNormal = 'HonorNormal';
+  static const honorNormal = 'Fact';
   static const package = 'ui_kit';
 }
 

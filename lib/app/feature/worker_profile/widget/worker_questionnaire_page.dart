@@ -45,203 +45,226 @@ class _WorkerQuestionnairePageState extends State<WorkerQuestionnairePage>
       create: (_) => WorkerQuestionaireBloc(
         repository: DependenciesScope.of(context).workerProfileRepository,
       ),
-      child: Scaffold(
-        body: SafeArea(
-          child: CustomScrollView(
-            slivers: [
-              SliverAppBar(
-                backgroundColor: Colors.transparent,
-                titleSpacing: 10.0,
-                leadingWidth: 44.0,
-                toolbarHeight: 52.0,
-                expandedHeight: 52.0,
-                collapsedHeight: 52.0,
-                leading: Padding(
-                  padding: const .only(left: 6.0),
-                  child: IconButton(
-                    icon: const Icon(Icons.arrow_back, weight: 2.0),
-                    color: palette.ink,
-                    visualDensity: .comfortable,
-                    padding: .zero,
-                    iconSize: 22.0,
-                    onPressed: context.router.pop,
+      child: GestureDetector(
+        onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
+        behavior: .opaque,
+        child: Scaffold(
+          body: SafeArea(
+            child: CustomScrollView(
+              slivers: [
+                SliverAppBar(
+                  backgroundColor: Colors.transparent,
+                  titleSpacing: 10.0,
+                  leadingWidth: 44.0,
+                  toolbarHeight: 52.0,
+                  expandedHeight: 52.0,
+                  collapsedHeight: 52.0,
+                  leading: Padding(
+                    padding: const .only(left: 6.0),
+                    child: IconButton(
+                      icon: const Icon(Icons.arrow_back, weight: 2.0),
+                      color: palette.ink,
+                      visualDensity: .comfortable,
+                      padding: .zero,
+                      iconSize: 22.0,
+                      onPressed: context.router.pop,
+                    ),
                   ),
                 ),
-              ),
-              SliverPadding(
-                padding: .only(left: 24, right: 24, top: 24),
-                sliver: SliverList.list(
-                  children: [
-                    // if (widget.isEdit) const AllertMessage(),
-                    UiText(
-                      widget.isEdit
-                          ? l10n.workerEditProfile
-                          : l10n.workerProfile.toUpperCase(),
-                      typography.h2,
-                    ),
-                    const SizedBox(height: 24),
-                    TextFieldForm(
-                      labelTextField: l10n.fullName,
-                      hintText: l10n.fullNameHint,
-                      controller: _fullNameController,
-                      focusNode: _fullNameFocusNode,
-                      validator: QuestionnaireValidator.fullName,
-                      onErrorTextChanged: (error) {
-                        setState(() => _fullNameError = error);
-                      },
-                    ),
-                    const SizedBox(height: 24),
-                    UiText(
-                      '${l10n.dateOfBirth} *',
-                      typography.labelUnderlinedTextField,
-                    ),
-                    const SizedBox(height: 14),
-                    UiDatePicker(
-                      value: _birthDate,
-                      key: const Key('worker_date_picker'),
-                      controller: _birthDateController,
-                      hintText: l10n.dateHint,
-                      focusNode: _birthDateFocusNode,
-                      errorText: _birthDateError,
-                      onChanged: (value) {
-                        _birthDate = value;
-                        if (_birthDateError == null) return;
-                        if (QuestionnaireValidator.birthDate(value, l10n) ==
-                            null) {
-                          setState(() => _birthDateError = null);
-                        }
-                      },
-                    ),
-                    const SizedBox(height: 24),
-                    TextFieldForm(
-                      labelTextField: l10n.residenceRegion,
-                      hintText: l10n.residenceRegionHint,
-                      controller: _residenceRegionController,
-                      focusNode: _residenceRegionFocusNode,
-                      validator: QuestionnaireValidator.residenceRegion,
-                      onErrorTextChanged: (error) {
-                        setState(() => _residenceRegionError = error);
-                      },
-                    ),
-                    const SizedBox(height: 24),
-                    UiText(l10n.registrationAddressSectionTitle, typography.h4),
-                    const SizedBox(height: 24),
-                    TextFieldForm(
-                      labelTextField: l10n.registrationRegion,
-                      hintText: l10n.regionInputHint,
-                      controller: _registrationRegionController,
-                      focusNode: _registrationRegionFocusNode,
-                      validator: QuestionnaireValidator.registrationRegion,
-                      onErrorTextChanged: (error) {
-                        setState(() => _registrationRegionError = error);
-                      },
-                    ),
-                    const SizedBox(height: 24),
-                    TextFieldForm(
-                      labelTextField: l10n.registrationLocality,
-                      hintText: l10n.registrationLocalityHint,
-                      controller: _registrationLocalityController,
-                      focusNode: _registrationLocalityFocusNode,
-                      validator: QuestionnaireValidator.locality,
-                      onErrorTextChanged: (error) {
-                        setState(() => _registrationLocalityError = error);
-                      },
-                    ),
-                    const SizedBox(height: 24),
-                    TextFieldForm(
-                      labelTextField: l10n.registrationStreet,
-                      hintText: l10n.registrationStreetHint,
-                      controller: _registrationStreetController,
-                      focusNode: _registrationStreetFocusNode,
-                      validator: QuestionnaireValidator.street,
-                      onErrorTextChanged: (error) {
-                        setState(() => _registrationStreetError = error);
-                      },
-                    ),
-                    const SizedBox(height: 24),
-                    Row(
-                      mainAxisSize: .min,
-                      spacing: 12,
-                      children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: .start,
-                            mainAxisSize: .min,
-                            children: [
-                              TextFieldForm(
-                                labelTextField: l10n.registrationHouse,
-                                hintText: l10n.registrationHouseHint,
-                                controller: _registrationHouseController,
-                                focusNode: _registrationHouseFocusNode,
-                                validator: QuestionnaireValidator.house,
-                                onErrorTextChanged: (error) {
-                                  setState(
-                                    () => _registrationHouseError = error,
-                                  );
-                                },
-                              ),
-                            ],
+                SliverPadding(
+                  padding: .only(left: 24, right: 24, top: 24),
+                  sliver: SliverList.list(
+                    children: [
+                      // if (widget.isEdit) const AllertMessage(),
+                      UiText(
+                        widget.isEdit
+                            ? l10n.workerEditProfile
+                            : l10n.workerProfile.toUpperCase(),
+                        typography.h2,
+                      ),
+                      const SizedBox(height: 24),
+                      TextFieldForm(
+                        labelTextField: l10n.fullName,
+                        hintText: l10n.fullNameHint,
+                        controller: _fullNameController,
+                        focusNode: _fullNameFocusNode,
+                        textInputAction: .next,
+                        validator: QuestionnaireValidator.fullName,
+                        errorText: _fullNameError,
+                        onErrorTextChanged: (error) {
+                          setState(() => _fullNameError = error);
+                        },
+                      ),
+                      const SizedBox(height: 24),
+                      UiText(
+                        '${l10n.dateOfBirth} *',
+                        typography.labelUnderlinedTextField,
+                      ),
+                      const SizedBox(height: 14),
+                      UiDatePicker(
+                        value: _birthDate,
+                        key: const Key('worker_date_picker'),
+                        controller: _birthDateController,
+                        hintText: l10n.dateHint,
+                        focusNode: _birthDateFocusNode,
+                        errorText: _birthDateError,
+                        onChanged: (value) {
+                          _birthDate = value;
+                          if (_birthDateError == null) return;
+                          if (QuestionnaireValidator.birthDate(value, l10n) ==
+                              null) {
+                            setState(() => _birthDateError = null);
+                          }
+                        },
+                      ),
+                      const SizedBox(height: 24),
+                      TextFieldForm(
+                        labelTextField: l10n.residenceRegion,
+                        hintText: l10n.residenceRegionHint,
+                        controller: _residenceRegionController,
+                        focusNode: _residenceRegionFocusNode,
+                        textInputAction: .next,
+                        validator: QuestionnaireValidator.residenceRegion,
+                        errorText: _residenceRegionError,
+                        onErrorTextChanged: (error) {
+                          setState(() => _residenceRegionError = error);
+                        },
+                      ),
+                      const SizedBox(height: 24),
+                      UiText(
+                        l10n.registrationAddressSectionTitle,
+                        typography.h4,
+                      ),
+                      const SizedBox(height: 24),
+                      TextFieldForm(
+                        labelTextField: l10n.registrationRegion,
+                        hintText: l10n.regionInputHint,
+                        controller: _registrationRegionController,
+                        focusNode: _registrationRegionFocusNode,
+                        textInputAction: .next,
+                        validator: QuestionnaireValidator.registrationRegion,
+                        errorText: _registrationRegionError,
+                        onErrorTextChanged: (error) {
+                          setState(() => _registrationRegionError = error);
+                        },
+                      ),
+                      const SizedBox(height: 24),
+                      TextFieldForm(
+                        labelTextField: l10n.registrationLocality,
+                        hintText: l10n.registrationLocalityHint,
+                        controller: _registrationLocalityController,
+                        focusNode: _registrationLocalityFocusNode,
+                        textInputAction: .next,
+                        validator: QuestionnaireValidator.locality,
+                        errorText: _registrationLocalityError,
+                        onErrorTextChanged: (error) {
+                          setState(() => _registrationLocalityError = error);
+                        },
+                      ),
+                      const SizedBox(height: 24),
+                      TextFieldForm(
+                        labelTextField: l10n.registrationStreet,
+                        hintText: l10n.registrationStreetHint,
+                        controller: _registrationStreetController,
+                        focusNode: _registrationStreetFocusNode,
+                        textInputAction: .next,
+                        validator: QuestionnaireValidator.street,
+                        errorText: _registrationStreetError,
+                        onErrorTextChanged: (error) {
+                          setState(() => _registrationStreetError = error);
+                        },
+                      ),
+                      const SizedBox(height: 24),
+                      Row(
+                        mainAxisSize: .min,
+                        spacing: 12,
+                        children: [
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: .start,
+                              mainAxisSize: .min,
+                              children: [
+                                TextFieldForm(
+                                  labelTextField: l10n.registrationHouse,
+                                  hintText: l10n.registrationHouseHint,
+                                  controller: _registrationHouseController,
+                                  focusNode: _registrationHouseFocusNode,
+                                  textInputAction: .next,
+                                  validator: QuestionnaireValidator.house,
+                                  errorText: _registrationHouseError,
+                                  onErrorTextChanged: (error) {
+                                    setState(
+                                      () => _registrationHouseError = error,
+                                    );
+                                  },
+                                ),
+                              ],
+                            ),
+                          ),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: .start,
+                              mainAxisSize: .min,
+                              children: [
+                                TextFieldForm(
+                                  labelTextField: l10n.registrationApartment,
+                                  hintText: l10n.registrationApartmentHint,
+                                  controller: _registrationApartmentController,
+                                  focusNode: _registrationApartmentFocusNode,
+                                  textInputAction: .next,
+                                  validator: QuestionnaireValidator.apartment,
+                                  errorText: _registrationApartmentError,
+                                  onErrorTextChanged: (error) {
+                                    setState(
+                                      () => _registrationApartmentError = error,
+                                    );
+                                  },
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 24),
+                      TextFieldForm(
+                        labelTextField: l10n.inn,
+                        hintText: l10n.innHint,
+                        controller: _innController,
+                        focusNode: _innFocusNode,
+                        textInputAction: .done,
+                        validator: QuestionnaireValidator.inn,
+                        errorText: _innError,
+                        onErrorTextChanged: (error) {
+                          setState(() => _innError = error);
+                        },
+                      ),
+                      const SizedBox(height: 24),
+                      ValueListenableBuilder(
+                        valueListenable: _isIAmCommanderEmployee,
+                        builder: (_, value, _) => UiCheckBox(
+                          title: l10n.iAmCommanderEmployee,
+                          value: value,
+                          onChange: (value) =>
+                              _isIAmCommanderEmployee.value = value,
+                        ),
+                      ),
+                      Padding(
+                        padding: const .only(top: 40, bottom: 6),
+                        child: UiButton.primaryLG(
+                          key: const Key('worker_submit'),
+                          onPressed: () => _submitForm(palette),
+                          label: Text(
+                            widget.isEdit
+                                ? l10n.resubmitForReview
+                                : l10n.submitForReview,
                           ),
                         ),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: .start,
-                            mainAxisSize: .min,
-                            children: [
-                              TextFieldForm(
-                                labelTextField: l10n.registrationApartment,
-                                hintText: l10n.registrationApartmentHint,
-                                controller: _registrationApartmentController,
-                                focusNode: _registrationApartmentFocusNode,
-                                validator: QuestionnaireValidator.apartment,
-                                onErrorTextChanged: (error) {
-                                  setState(
-                                    () => _registrationApartmentError = error,
-                                  );
-                                },
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 24),
-                    TextFieldForm(
-                      labelTextField: l10n.inn,
-                      hintText: l10n.innHint,
-                      controller: _innController,
-                      focusNode: _innFocusNode,
-                      validator: QuestionnaireValidator.inn,
-                      onErrorTextChanged: (error) {
-                        setState(() => _innError = error);
-                      },
-                    ),
-                    const SizedBox(height: 24),
-                    ValueListenableBuilder(
-                      valueListenable: _isIAmCommanderEmployee,
-                      builder: (_, value, _) => UiCheckBox(
-                        title: l10n.iAmCommanderEmployee,
-                        value: value,
-                        onChange: (value) =>
-                            _isIAmCommanderEmployee.value = value,
                       ),
-                    ),
-                    Padding(
-                      padding: const .only(top: 40, bottom: 6),
-                      child: UiButton.primaryLG(
-                        key: const Key('worker_submit'),
-                        onPressed: () => _submitForm(palette),
-                        label: Text(
-                          widget.isEdit
-                              ? l10n.resubmitForReview
-                              : l10n.submitForReview,
-                        ),
-                      ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

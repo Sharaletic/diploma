@@ -13,6 +13,17 @@ class SignInPage extends StatefulWidget {
 }
 
 class _SignInPageState extends State<SignInPage> {
+  final _subtitleKey = GlobalKey();
+  final _phoneController = TextEditingController();
+  final _isAgree = ValueNotifier<bool>(false);
+
+  @override
+  void dispose() {
+    _phoneController.dispose();
+    _isAgree.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.localizations;
@@ -37,6 +48,7 @@ class _SignInPageState extends State<SignInPage> {
                     ),
                     const SizedBox(height: 12),
                     UiText(
+                      key: _subtitleKey,
                       l10n.phoneLoginDescription,
                       typography.subtitle,
                       textAlign: .center,
@@ -47,9 +59,39 @@ class _SignInPageState extends State<SignInPage> {
                       onPressed: () => showUiModalBottomSheet(
                         context: context,
                         barrierColor: Colors.transparent,
-                        builder: (_) => UiModalBottomSheet(
-                          title: l10n.phoneNumberHint,
-                          content: FormContent(),
+                        builder: (sheetContext) => LayoutBuilder(
+                          builder: (context, constraints) {
+                            final screenHeight = MediaQuery.sizeOf(
+                              sheetContext,
+                            ).height;
+                            final keyboardVisible =
+                                MediaQuery.viewInsetsOf(sheetContext).bottom >
+                                0;
+                            final subtitle =
+                                _subtitleKey.currentContext!.findRenderObject()
+                                    as RenderBox;
+                            final subtitleBottom = subtitle
+                                .localToGlobal(Offset(0, subtitle.size.height))
+                                .dy;
+                            final maxHeight = keyboardVisible
+                                ? constraints.maxHeight
+                                : (screenHeight - subtitleBottom - 24).clamp(
+                                    0.0,
+                                    constraints.maxHeight,
+                                  );
+
+                            return SizedBox(
+                              height: maxHeight,
+                              child: UiModalBottomSheet(
+                                title: l10n.phoneNumberHint,
+                                scrollable: false,
+                                content: FormContent(
+                                  phoneController: _phoneController,
+                                  isAgree: _isAgree,
+                                ),
+                              ),
+                            );
+                          },
                         ),
                       ),
                     ),

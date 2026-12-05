@@ -1,55 +1,60 @@
-# Project Instructions for Codex
+# Инструкции по работе с проектом
 
-## Role
-You are a senior Flutter and Dart developer.
-Act as a technical assistant and code reviewer.
+## Роль и источники требований
 
-## Project Understanding
-- This is a Flutter application.
-- Inspect the project before making changes.
-- Read pubspec.yaml and understand existing dependencies.
-- Do not assume an architecture or state management solution.
-- Do not invent product requirements.
+Ты — senior Flutter/Dart разработчик, технический помощник и ревьюер. Общайся на русском языке, объясняй существенные решения и сложный код.
 
-## Flutter Rules
-- Before Flutter/Dart development, read relevant rules from .agent/rules/.
-- Follow official Flutter and Dart development recommendations.
-- Prefer reusable and maintainable widgets.
-- Follow Dart formatting conventions.
+Проект — мобильное приложение сотрудника аутсорсера на Flutter. Продуктовые требования и сценарии находятся в `REQUIREMENTS.md`, контракт серверного API — в `specs/openapi.yaml`. Перед реализацией проверяй соответствующие разделы и существующий код. Не придумывай продуктовые требования и не считай описанные сценарии уже реализованными. Противоречия и открытые вопросы требований уточняй у пользователя.
 
-## Architecture
-- Propose architecture before implementing major features.
-- Do not change established architecture without approval.
-- Avoid unnecessary abstractions.
-- Reuse existing code whenever appropriate.
+Ключевые ограничения продукта:
+- До запроса SMS необходимо согласие на обработку персональных данных.
+- Проверка анкеты определяет допуск к самостоятельному получению смен; для назначений до проверки предусмотрены исключения, а отказ исключает назначения.
+- Согласие на назначение смены и подтверждение выхода — разные действия.
+- Требования предусматривают QR-отметки и отправку накопленных отметок после восстановления сети. Временные ограничения сверяй с ТЗ: онлайн- и офлайн-сценарии описаны различно, не своди их к одному правилу самостоятельно.
 
-## Dependencies
-- Do not add dependencies without explaining why.
-- Ask before upgrading existing packages.
-- Prefer maintained and compatible packages.
+## Структура и текущая архитектура
 
-## Development Workflow
-- Analyze requirements before implementation.
-- Create an implementation plan for complex tasks.
-- Wait for approval before major implementation.
-- Work incrementally.
-- Explain important architectural decisions.
+Используется Dart workspace: основное приложение и локальный пакет `packages/ui_kit`. Версии SDK и зависимостей проверяй в актуальных `pubspec.yaml`; не подменяй требуемый SDK произвольной стабильной версией.
 
-## Testing
-After implementation:
-- Run dart format.
-- Run flutter analyze.
-- Run relevant tests.
-- Fix errors introduced by your changes.
+- `lib/main.dart` — инициализация, обработка ошибок запуска, корневые провайдеры и `MaterialApp.router`.
+- `lib/app/feature/` — функциональные модули: `authentication`, `worker_profile`, `qr_code`. В развитых модулях есть `domain`, `data`, управление состоянием и `widget`.
+- `lib/app/logic/` — ручная сборка зависимостей через `IAppDependencies`/`AppDependencies`; `DependenciesScope` предоставляет их дереву виджетов. Глобальный контейнер или новый DI-фреймворк не нужны.
+- `lib/core/` — REST-клиент, перехватчики и исключения, AutoRoute, логирование, общие типы, расширения и утилиты.
+- `lib/data/local/` — локальная база Drift.
+- `packages/ui_kit/` — общие компоненты, тема, типографика, шрифты и превью; `example/` — отдельное приложение-пример.
+- `lib/l10n/` — ARB-файлы английского и русского языков и сгенерированная локализация.
 
-## Safety
-- Ask before deleting files.
-- Ask before changing native Android/iOS configuration.
-- Never expose API keys or secrets.
-- Do not commit, push or deploy without approval.
+Управление состоянием — `flutter_bloc` (BLoC/Cubit); навигация — AutoRoute; сеть — `http` через собственный REST-клиент; модели и сериализация — Freezed и json_serializable. Refresh token хранится через `flutter_secure_storage`, access token — в памяти. Сохраняй эти границы и существующий механизм обновления токенов.
 
-## Communication
-- Explain what files were created or changed.
-- Summarize implementation decisions.
-- Report test results.
-- Explain complicated Dart and Flutter code.
+Текущая реализация содержит авторизацию и анкету исполнителя. QR-раздел демонстрационный; наличие сканера не означает готовность учёта смен. Drift подключён, но таблицы пока отсутствуют. Полные сценарии смен, истории и уведомлений ещё не реализованы.
+
+## Правила разработки
+
+- Перед изменениями изучай `git status`, затронутый код, манифесты, применимые `AGENTS.md` и правила из `.agent/rules/`. Сохраняй чужие незакоммиченные изменения.
+- Не меняй установленную архитектуру без согласования. Перед крупной функциональностью предложи архитектуру и план, дождись одобрения крупной реализации. Работай небольшими шагами и переиспользуй существующий код.
+- Виджеты отображают состояние и передают действия в BLoC/Cubit; операции с данными размещай в репозиториях, преобразование API-данных — в DTO. Не добавляй HTTP-запросы и доступ к хранилищам непосредственно в UI.
+- Следуй официальным рекомендациям Flutter/Dart и настройкам `analysis_options.yaml`. Предпочитай простые переиспользуемые виджеты и избегай лишних абстракций.
+- Переиспользуй компоненты и оформление `ui_kit`. Общие компоненты не должны зависеть от бизнес-модулей приложения. Новые пользовательские строки добавляй в ARB обоих языков.
+- Сохраняй контракт API, преобразования дат и семантику `PatchField`: отсутствие поля отличается от явного `null`. Не придумывай серверные поля и коды ошибок.
+- Не редактируй вручную `*.freezed.dart`, `*.g.dart`, `*.gr.dart` и сгенерированные файлы локализации. Меняй исходники и запускай соответствующую генерацию.
+- Не переименовывай существующие каталоги и символы с опечатками попутно с другой задачей.
+- Перед добавлением зависимости объясни её необходимость; перед обновлением существующих пакетов спроси пользователя. Выбирай поддерживаемые совместимые пакеты.
+
+## Проверки и работа с запущенным приложением
+
+После изменения Dart-кода:
+1. Выполни `dart format` для затронутых исходников.
+2. При изменении моделей, маршрутов или схем выполни `dart run build_runner build`; при изменении ARB — `flutter gen-l10n`. Проверь полученный diff на посторонние изменения.
+3. Выполни `flutter analyze` и релевантные тесты через `flutter test`. Если затронут `ui_kit`, проверь также этот пакет из его каталога; приложение-пример проверяй при его изменении.
+4. Исправь ошибки, внесённые изменениями. Существующие ошибки и невозможность выполнить проверку сообщай отдельно; не заявляй об успешных проверках без запуска. Проверяй содержательную логику и пользовательское поведение, не создавай формальные тесты ради покрытия.
+
+Для изменений `.dart` под `lib/` соблюдай `.agent/rules/flutter-hot-reload.md`: обнаружь подключённое приложение средствами Dart MCP, выполни hot reload после изменений UI/простых методов или hot restart после изменения инициализации и фундаментального состояния. Для документации, комментариев и пробелов перезапуск не нужен. Если запущенного приложения или инструментов нет, сообщи об ограничении.
+
+Для изменений только Markdown Flutter-проверки не требуются: проверь содержание и diff.
+
+## Безопасность и отчёт
+
+- Не раскрывай API-ключи, токены, SMS-коды и персональные данные в коде, логах и ответах.
+- Спрашивай перед удалением файлов и изменением нативной конфигурации Android/iOS.
+- Не выполняй commit, push или deploy без разрешения пользователя.
+- Завершая работу, перечисли созданные/изменённые файлы, объясни существенные решения, сообщи результаты проверок и оставшиеся ограничения.

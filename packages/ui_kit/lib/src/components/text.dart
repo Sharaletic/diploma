@@ -29,7 +29,10 @@ class UiText extends StatelessWidget {
       textAlign: textAlign,
       overflow: overflow,
       maxLines: maxLines,
-      style: style.copyWith(color: color ?? style.color ?? palette.ink),
+      style: style.copyWith(
+        color: color ?? style.color ?? palette.ink,
+        height: height ?? style.height,
+      ),
     );
   }
 }
